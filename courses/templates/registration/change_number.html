@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% load workshop %}{% block content %}<section><h1>{% ui "Управление ID" "Manage public IDs" %}</h1>{% if saved %}<p role="status">{{ saved.user.username }} · ID {{ saved.number }}</p>{% endif %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>{% ui "Сохранить" "Save" %}</button></form></section>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load workshop %}{% block content %}
+<section><h1>{{ course.title }}</h1><p>{{ course.description }}</p><p>{% ui "Преподаватель" "Teacher" %} · {{ course.teacher }}</p><form method="post" hx-boost="false">{% csrf_token %}<button>{% ui "Вступить в курс" "Join course" %}</button></form></section>
+{% endblock %}

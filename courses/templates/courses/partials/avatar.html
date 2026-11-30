@@ -1,0 +1,1 @@
+{% load static %}<img class="avatar" width="44" height="44" alt="" src="{% if person.portrait.avatar %}{% url 'picture' 'avatar' person.pk %}{% else %}{% static 'courses/branding/default-avatar.svg' %}{% endif %}">

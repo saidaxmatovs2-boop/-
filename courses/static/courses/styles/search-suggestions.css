@@ -1,0 +1,6 @@
+.account-panel,.search-menu{background:#fffef9;color:#193d32;border:1px solid #b8c8be;box-shadow:0 8px 26px #142b2326;border-radius:12px}
+.search-menu{position:fixed;z-index:1000;overflow:auto;padding:4px;box-sizing:border-box}
+.search-menu button{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:8px;background:transparent;color:inherit;border:none;border-radius:6px;font:inherit}
+.search-menu button:hover,.search-menu [aria-selected=true]{background:#e2eee3;color:#173c32}
+.search-menu small,.member-row small{display:block}
+.initial{background:#386852;color:white;display:grid;place-items:center;border-radius:50%;min-width:32px;height:32px}

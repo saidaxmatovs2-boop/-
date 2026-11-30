@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load workshop %}
+{% block content %}
+<a href="{% url 'course' course.pk %}">{{ course.title }}</a>
+<h1>{% ui "Отчёт по апробации" "Pilot study report" %}</h1>
+{% include "courses/partials/course_navigation.html" %}
+<p>{% ui "Сравните первые сдачи двух этапов. В выборку входят текущие участники курса. Повторные версии после отзыва не влияют на результат." "Compare the first submissions for two stages using current course membership. Revisions after feedback do not affect the result." %}</p>
+<form method="get">
+<label>{% ui "Входной этап" "Baseline stage" %}<select name="entry" required><option value="">—</option>{% for s in stages %}<option value="{{ s.pk }}" {% if s == entry %}selected{% endif %}>{{ s.assignment.title }} · {{ s.title }}</option>{% endfor %}</select></label>
+<label>{% ui "Итоговый этап" "Final stage" %}<select name="final" required><option value="">—</option>{% for s in stages %}<option value="{{ s.pk }}" {% if s == final %}selected{% endif %}>{{ s.assignment.title }} · {{ s.title }}</option>{% endfor %}</select></label>
+<button>{% ui "Сравнить" "Compare" %}</button></form>
+{% if report %}
+<h2>{% ui "Результат группы" "Group results" %}</h2>
+<p>{% ui "Обе работы оценены" "Both assessments graded" %}: <strong>{{ report.paired }} / {{ report.total }}</strong>.</p>
+{% if report.paired %}
+<p>{% ui "Среднее изменение" "Mean change" %}: <b>{{ report.average|floatformat:2 }}</b> · {% ui "Медиана изменения" "Median change" %}: {{ report.median|floatformat:1 }} ({% if course.editorial %}по шкале 0–8{% else %}{% ui "по шкале 0–6" "on a 0–6 scale" %}{% endif %}).</p>
+<p>{% ui "Балл вырос" "Improved" %}: {{ report.improved }} · {% ui "Сохранился" "Unchanged" %}: {{ report.unchanged }} · {% ui "Снизился" "Declined" %}: {{ report.declined }}.</p>
+<h3>{% ui "Сколько учеников получили 2 балла по критерию" "Students earning full marks per criterion" %}</h3>
+<ul>{% for before, after in report.full_marks %}<li>{% if forloop.counter == 1 %}{% if course.editorial %}Соответствие задаче{% else %}{% ui "Нашёл ошибку" "Identified the error" %}{% endif %}{% elif forloop.counter == 2 %}{% ui "Подтвердил проверкой" "Verified the claim" %}{% elif forloop.counter == 4 %}Качество исправления{% else %}{% ui "Объяснил исправление" "Explained the revision" %}{% endif %}: {{ before }} → {{ after }} ({% ui "из" "of" %} {{ report.paired }})</li>{% endfor %}</ul>
+{% else %}<p>{% ui "Для расчёта динамики нужна хотя бы одна пара оценок." "At least one graded pair is needed to calculate change." %}</p>{% endif %}
+<h2>{% ui "Результаты участников" "Participant results" %}</h2>
+<a href="?entry={{ entry.pk }}&amp;final={{ final.pk }}&amp;format=csv">{% ui "Скачать CSV без имён и логинов" "Download CSV without names or usernames" %}</a>
+<div style="overflow-x:auto"><table><thead><tr><th>{% ui "Ученик" "Student" %}</th><th>{% if course.editorial %}Вход / 8{% else %}{% ui "Вход / 6" "Baseline / 6" %}{% endif %}</th><th>{% if course.editorial %}Итог / 8{% else %}{% ui "Итог / 6" "Final / 6" %}{% endif %}</th><th>{% ui "Изменение" "Change" %}</th></tr></thead><tbody>
+{% for row in report.rows %}<tr><th scope="row">{{ row.student.get_full_name|default:row.student.username }}</th>
+{% for attempt in row.attempts %}<td>{% if attempt.review %}{{ attempt.review.total }}{% elif attempt %}{% ui "На проверке" "Awaiting review" %}{% else %}{% ui "Нет сдачи" "No submission" %}{% endif %}</td>{% endfor %}
+<td>{{ row.gain|default_if_none:"—" }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>{% ui "Для сравнения выберите два разных этапа этого курса." "Select two different stages from this course to compare." %}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+{% load i18n %}{% if widget.is_initial %}<label><input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"> {% translate "Clear" %}</label>{% endif %}<input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>

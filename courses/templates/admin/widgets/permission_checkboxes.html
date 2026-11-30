@@ -1,0 +1,9 @@
+<div class="permission-picker">
+<p>Права действуют в административной панели. Для входа нужен статус персонала. Раскройте раздел, выберите действия и сохраните форму.</p>
+{% for section, options in widget.sections %}
+<details style="padding:.5rem;border-bottom:1px solid var(--hairline-color)">
+<summary style="cursor:pointer"><strong>{{ section }}</strong></summary>
+{% for option in options %}<div style="padding:.5rem 1rem">
+<label for="{{ option.attrs.id }}" style="float:none;width:auto;display:inline">{% include "django/forms/widgets/input.html" with widget=option %} {{ option.title }}</label>
+<details style="margin:.2rem 0 0 1.4rem"><summary style="cursor:pointer">Что разрешает?</summary><p>{{ option.explanation }}</p></details>
+</div>{% endfor %}</details>{% endfor %}</div>

@@ -1,0 +1,2 @@
+{% load workshop %}<nav class="course-nav" aria-label="{% ui 'Разделы курса' 'Course sections' %}">
+<a href="{% url 'course' course.pk %}">{% ui "Материалы" "Materials" %}</a><a href="{% url 'members' course.pk %}">{% ui "Участники" "People" %}</a><a href="{% url 'grades' course.pk %}">{% if teacher %}{% ui "Журнал" "Gradebook" %}{% else %}{% ui "Мои оценки" "My grades" %}{% endif %}</a>{% if request.user.pk == course.teacher_id or request.user.is_superuser %}<a href="{% url 'pilot_report' course.pk %}">{% ui "Апробация" "Pilot study" %}</a>{% endif %}</nav>

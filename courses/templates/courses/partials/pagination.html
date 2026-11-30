@@ -1,0 +1,1 @@
+{% load workshop %}{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">{% ui "Назад" "Previous" %}</a>{% endif %} {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% ui "Далее" "Next" %}</a>{% endif %}

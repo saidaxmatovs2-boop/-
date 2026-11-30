@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load workshop %}{% block content %}
+<h1>{% ui "Настройки профиля" "Profile settings" %}</h1><div class="settings-layout"><aside>{% include "courses/partials/avatar.html" with person=user %}<h2>{{ user.get_full_name|default:user.username }}</h2><p>{{ role }} · {{ user.username }} · ID {{ user.public_id.number }}</p><nav hx-boost="false"><a href="#personal">{% ui "Личные данные" "Personal details" %}</a><a href="#security">{% ui "Безопасность" "Security" %}</a></nav>{% if perms.courses.assign_public_id %}<p><a href="{% url 'change_number' %}">{% ui "Управление ID" "Manage IDs" %}</a></p>{% endif %}</aside><div><section id="personal"><h2>{% ui "Личные данные" "Personal details" %}</h2><form method="post" enctype="multipart/form-data" hx-boost="false">{% csrf_token %}{{ form.as_p }}{{ picture_form.as_p }}<button>{% ui "Сохранить изменения" "Save changes" %}</button></form></section><section id="security"><h2>{% ui "Безопасность" "Security" %}</h2><a href="{% url 'password_change' %}">{% ui "Изменить пароль" "Change password" %}</a></section></div></div>
+{% endblock %}
+
+

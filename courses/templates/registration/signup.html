@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% load workshop %}{% block content %}<section><h1>{% ui "Регистрация" "Create an account" %}</h1><form method="post" hx-boost="false">{% csrf_token %}{{ form.as_p }}<button>{% ui "Зарегистрироваться" "Register" %}</button></form></section>{% endblock %}
