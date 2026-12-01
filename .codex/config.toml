@@ -1,0 +1,10 @@
+# Windows. Start Codex in the trusted project root after installing the tools.
+[mcp_servers.serena]
+command = "uv"
+args = ["tool", "run", "--python", "3.13", "--from", "serena-agent", "serena", "start-mcp-server", "--context=codex", "--project-from-cwd"]
+startup_timeout_sec = 120
+
+[mcp_servers.gitnexus]
+command = "cmd.exe"
+args = ["/d", "/c", "npx", "-y", "gitnexus", "mcp"]
+startup_timeout_sec = 120
